@@ -1,0 +1,12 @@
+--- a/src/analyzer.py
++++ b/src/analyzer.py
+@@ -1,0 +1,9 @@
++from sklearn.linear_model import SGDClassifier
++import joblib, os
++clf = joblib.load('clf_online.pkl') if os.path.exists('clf_online.pkl') else \
++      SGDClassifier(loss='log_loss', warm_start=True)
++
++def retrain_online(seq):
++    X, y = build_dataset(seq[-2000:])   # últimas 2 k
++    clf.partial_fit(X, y, classes=[0,1,2])
++    joblib.dump(clf, 'clf_online.pkl')

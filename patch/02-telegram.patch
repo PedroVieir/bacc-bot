@@ -1,0 +1,10 @@
+--- a/src/trader.py
++++ b/src/trader.py
+@@ -1,0 +1,6 @@
++import asyncio, aiogram, os
++bot = aiogram.Bot(os.getenv('TG_TOKEN'))
++CHANNEL_ID = os.getenv('TG_CHANNEL')
++
++async def push_telegram(js):
++    txt = f"{js['next']}  {js['confidence']}  P={js['probs']}"
++    await bot.send_message(CHANNEL_ID, txt)
